@@ -1,0 +1,20 @@
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: matrix
+      POSTGRES_PASSWORD: matrix
+      POSTGRES_DB: destiny_matrix
+    volumes:
+      - destiny_matrix_pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U matrix -d destiny_matrix"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  destiny_matrix_pg:
